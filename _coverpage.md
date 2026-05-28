@@ -1,10 +1,9 @@
+# Knowledge Base
 
-![logo](https://s1.328888.xyz/2022/04/02/LhQdT.png)
+> 个人技术知识库
 
+- 编程语言
+- 框架与工具
+- 计算机基础
 
-- 坚持学习，记录生活
-
-##  `Ctrl+F`全局搜索
-
-[**联系作者**](https://github.com/sttez)
-[**开启阅读**](README.md)
+[开始阅读](README.md)
