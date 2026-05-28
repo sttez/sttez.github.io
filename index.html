@@ -85,6 +85,60 @@
       padding: 16px 12px;
     }
 
+    /* 分类名：加粗、大字号、带左边框强调 */
+    .sidebar-nav > ul > li > a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text);
+      padding: 8px 12px;
+      border-left: 3px solid transparent;
+      display: block;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .sidebar-nav > ul > li > a:hover {
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+      border-left-color: var(--color-primary);
+    }
+
+    .sidebar-nav > ul > li.active > a {
+      color: var(--color-primary);
+      border-left-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    /* 文章名：小字、浅色、缩进 */
+    .sidebar-nav > ul > li > ul > li > a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--color-text-secondary);
+      padding: 5px 12px 5px 24px;
+      display: block;
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .sidebar-nav > ul > li > ul > li > a:hover {
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    .sidebar-nav > ul > li > ul > li.active > a {
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    /* 默认隐藏子文章列表 */
+    .sidebar-nav > ul > li > ul {
+      display: none;
+    }
+
+    .sidebar-nav > ul > li.open > ul {
+      display: block;
+    }
+
     /* ===== Content ===== */
     .markdown-section {
       max-width: 800px;
@@ -181,6 +235,117 @@
       border-radius: var(--radius) !important;
     }
 
+    /* ===== Blockquote Alerts ===== */
+    .markdown-section blockquote {
+      border-left-width: 4px;
+    }
+
+    .markdown-section blockquote p:first-child::before {
+      content: none;
+    }
+
+    .markdown-section blockquote > p:first-child strong:first-child {
+      display: inline;
+    }
+
+    blockquote.tip, blockquote.hint {
+      border-left-color: #10b981 !important;
+      background: #ecfdf5 !important;
+    }
+
+    blockquote.tip::before, blockquote.hint::before {
+      content: "TIP";
+      display: block;
+      font-weight: 700;
+      color: #10b981;
+      font-size: 0.85em;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    blockquote.warn, blockquote.warning {
+      border-left-color: #f59e0b !important;
+      background: #fffbeb !important;
+    }
+
+    blockquote.warn::before, blockquote.warning::before {
+      content: "WARNING";
+      display: block;
+      font-weight: 700;
+      color: #f59e0b;
+      font-size: 0.85em;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    blockquote.danger, blockquote.caution {
+      border-left-color: #ef4444 !important;
+      background: #fef2f2 !important;
+    }
+
+    blockquote.danger::before, blockquote.caution::before {
+      content: "DANGER";
+      display: block;
+      font-weight: 700;
+      color: #ef4444;
+      font-size: 0.85em;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    blockquote.note, blockquote.info {
+      border-left-color: #3b82f6 !important;
+      background: #eff6ff !important;
+    }
+
+    blockquote.note::before, blockquote.info::before {
+      content: "NOTE";
+      display: block;
+      font-weight: 700;
+      color: #3b82f6;
+      font-size: 0.85em;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== Tabs ===== */
+    .docsify-tabs__tab {
+      color: var(--color-text-secondary);
+      border-color: var(--color-border);
+      font-size: 14px;
+      padding: 8px 16px;
+    }
+
+    .docsify-tabs__tab:hover {
+      color: var(--color-primary);
+    }
+
+    .docsify-tabs__tab--active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary) !important;
+      font-weight: 600;
+    }
+
+    .docsify-tabs__content {
+      padding-top: 16px;
+    }
+
+    /* ===== Panels ===== */
+    .docsify-panel-container {
+      display: flex;
+      gap: 24px;
+    }
+
+    .docsify-panel-container > .docsify-panel {
+      flex: 1;
+    }
+
+    @media screen and (max-width: 768px) {
+      .docsify-panel-container {
+        flex-direction: column;
+      }
+    }
+
     /* ===== Responsive ===== */
     @media screen and (max-width: 768px) {
       .markdown-section {
@@ -205,23 +370,65 @@
 <body>
   <div id="app"></div>
   <script>
+    function expandActiveSidebar() {
+      var hash = window.location.hash.replace('#/', '') || '/';
+      document.querySelectorAll('.sidebar-nav > ul > li').forEach(function(li) {
+        var link = li.querySelector(':scope > a');
+        if (!link) return;
+        var href = link.getAttribute('href').replace('#/', '');
+        if (href !== '/' && hash.startsWith(href)) {
+          li.classList.add('open');
+        }
+      });
+    }
+
+    function bindSidebarClicks() {
+      document.querySelectorAll('.sidebar-nav > ul > li').forEach(function(li) {
+        var subUl = li.querySelector(':scope > ul');
+        if (!subUl) return;
+        var link = li.querySelector(':scope > a');
+        if (!link || link.dataset.bound) return;
+        link.dataset.bound = '1';
+        link.addEventListener('click', function() {
+          var wasOpen = li.classList.contains('open');
+          document.querySelectorAll('.sidebar-nav > ul > li.open').forEach(function(other) {
+            if (other !== li) other.classList.remove('open');
+          });
+          li.classList.toggle('open', !wasOpen);
+        });
+      });
+    }
+
     window.$docsify = {
       name: 'Knowledge Base',
       repo: 'https://github.com/sttez/sttez.github.io',
       coverpage: true,
       loadNavbar: true,
+      loadSidebar: true,
       subMaxLevel: 3,
       auto2top: true,
       search: {
         placeholder: '搜索...',
         noData: '没有找到结果',
         depth: 3
-      }
+      },
+      plugins: [
+        function(hook) {
+          hook.doneEach(function() {
+            bindSidebarClicks();
+            expandActiveSidebar();
+          });
+        }
+      ]
     }
   </script>
   <!-- Docsify v4 -->
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
   <!-- 搜索插件 -->
   <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.js"></script>
+  <!-- 标签页插件 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-tabs@1"></script>
+  <!-- 左右分栏插件 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-plugin-panel@1/lib/docsify-plugin-panel.min.js"></script>
 </body>
 </html>

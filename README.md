@@ -2,6 +2,11 @@
 
 > 个人技术知识库，记录学习与成长。
 
+<p align="center">
+  <a href="https://github.com/sttez" target="_blank"><img src="https://img.shields.io/badge/Github-sttez-red.svg"></a>
+  <a href="https://sttez.github.io" target="_blank"><img src="https://img.shields.io/badge/知识库-Knowledge-blue.svg"></a>
+</p>
+
 ## 分类
 
 - [编程语言](languages/) — 各语言核心知识与踩坑经验

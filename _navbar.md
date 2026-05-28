@@ -4,3 +4,4 @@
 - [计算机基础](cs-fundamentals/)
 - [开发实践](practices/)
 - [工具与资源](tools/)
+- [博客](https://sttez-blog.vercel.app/ ':target=_blank')
