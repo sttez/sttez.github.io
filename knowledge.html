@@ -3,56 +3,57 @@
 <head>
   <meta charset="utf-8">
   <title>海边知识库 · STTEZ</title>
-  <meta name="description" content="STTEZ 的技术笔记">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="STTEZ 的技术笔记、实践手记与知识图谱">
   <link rel="icon" href="station/cat.svg">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
   <link rel="stylesheet" href="station/notes.css">
+  <link rel="stylesheet" href="station/graph.css">
+  <script type="module" src="station/library.js"></script>
 </head>
 <body>
-  <div id="app">正在打开知识库…</div>
-  <script>
-    window.$docsify = {
-      name: 'STTEZ',
-      loadNavbar: true,
-      loadSidebar: true,
-      alias: {'/.*/_sidebar.md': '/_sidebar.md', '/.*/_navbar.md': '/_navbar.md'},
-      subMaxLevel: 2,
-      auto2top: true,
-      search: {
-        paths: 'auto',
-        namespace: 'sttez-notes',
-        placeholder: '搜索笔记',
-        noData: '没有找到相关笔记',
-        depth: 3
-      },
-      plugins: [function(hook, vm) {
-        hook.doneEach(function() {
-          const path = vm.route.path
-          const home = path === '/'
-          document.body.classList.toggle('library', home)
-          const title = document.querySelector('.markdown-section h1')
-          if (!title) return
-          document.title = title.textContent + ' · STTEZ'
-          try {
-            if (!home && !path.endsWith('/')) localStorage.setItem('sttez.lastNote', path)
-            if (home) {
-              const last = localStorage.getItem('sttez.lastNote')
-              const link = [...document.querySelectorAll('.markdown-section ol a')].find(a => a.hash === '#' + last)
-              if (!link) return
-              const resume = link.cloneNode(true)
-              resume.className = 'resume'
-              resume.textContent = '上次读到　' + link.textContent + ' →'
-              title.after(resume)
-            }
-          } catch { /* Storage can be disabled in private browsing. */ }
-        })
-      }]
-    }
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-tabs@1"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-plugin-panel@1/lib/docsify-plugin-panel.min.js"></script>
+  <header>
+    <button id="menu" aria-label="切换目录" aria-expanded="false" aria-controls="side">☰</button>
+    <a class="brand" href="./"><img src="station/cat.svg" width="32" alt="">海边小站</a>
+    <nav aria-label="站点导航">
+      <a href="#/">知识库</a>
+      <a href="https://mindhub.vercel.app/" target="_blank" rel="noopener">MindHub</a>
+      <a href="https://footprintmatrix.xyz/" target="_blank" rel="noopener">印记</a>
+      <a href="https://sttez-blog.vercel.app/" target="_blank" rel="noopener">博客</a>
+    </nav>
+    <button id="theme" aria-label="切换主题"></button>
+    <progress max="1" value="0" aria-label="阅读进度"></progress>
+  </header>
+  <div id="layout">
+    <aside id="side">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" placeholder="搜索全文" aria-label="搜索全文" id="query">
+        <kbd>/</kbd>
+      </label>
+      <nav id="views" aria-label="知识库视图">
+        <a href="#/"><span>▤</span>全部笔记</a>
+        <a href="#/timeline"><span>◷</span>时间线</a>
+        <a href="#/graph"><span>⌘</span>知识图谱</a>
+        <a href="#/favorites"><span>☆</span>我的收藏</a>
+      </nav>
+      <div class="group">分类目录</div>
+      <div id="tree"></div>
+      <div class="group">标签</div>
+      <div id="tags" class="tags"></div>
+    </aside>
+    <button id="shade" aria-label="关闭目录"></button>
+    <main id="main" tabindex="-1">正在打开知识库…</main>
+  </div>
+  <template id="badges">
+    <nav class="badges" aria-label="项目链接">
+      <a href="https://github.com/sttez"><span>GitHub</span>sttez</a>
+      <a href="#/"><span>知识库</span>Knowledge</a>
+      <a href="https://mindhub.vercel.app/"><span>工作台</span>MindHub</a>
+      <a href="https://footprintmatrix.xyz/"><span>印记</span>Yinji</a>
+      <a href="https://sttez-blog.vercel.app/"><span>博客</span>Blog</a>
+      <a href="./"><span>海边小站</span>STTEZ</a>
+    </nav>
+  </template>
+  <noscript>请启用 JavaScript 阅读笔记。</noscript>
 </body>
 </html>

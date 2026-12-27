@@ -1,0 +1,58 @@
+.station-graph {
+  color: var(--muted);
+  background: radial-gradient(ellipse at center, #ed936422, transparent 72%), var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  text-align: center;
+  padding: 12px 0;
+  min-width: 0;
+}
+.station-graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: radial-gradient(var(--line) 1px, transparent 1px) center / 21px 21px;
+}
+.station-graph path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  opacity: .58;
+}
+.station-graph .category { stroke-dasharray: 4 5; }
+.station-graph .reference { stroke: #df8756; stroke-width: 2.5; }
+.station-graph :is(.tag,.note) {
+  cursor: pointer;
+  transition: opacity .18s;
+}
+.station-graph rect {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.station-graph .note rect {
+  stroke: var(--accent);
+  filter: drop-shadow(0 5px 8px #32214918);
+}
+.station-graph text {
+  font-size: 15px;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.station-graph .note text { font-weight: 650; }
+.station-graph .note .category-name { font-size: 12px; fill: var(--accent); }
+.station-graph .tag text { font-size: 14px; }
+.station-graph :is(.tag,.note):is(:hover,:focus-visible) rect,
+.station-graph [aria-pressed="true"] rect {
+  fill: color-mix(in srgb, var(--panel) 80%, #ec9871);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.station-graph .dim { opacity: .3; }
+.station-graph path.dim { opacity: .09; }
+.station-graph .dim:is(:hover,:focus-visible) { opacity: 1; }
+.station-graph .graph-status { padding: 8px 12px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .station-graph :is(.note,.tag) { transition: none; }
+}
