@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: blob:; media-src 'self' https: blob:; base-uri 'none'; form-action 'none'; object-src 'none';">
+  <title>写文章 · 海边知识库</title>
+  <link rel="icon" href="station/cat.svg">
+  <link rel="stylesheet" href="station/notes.css">
+  <link rel="stylesheet" href="station/editor.css">
+  <script defer src="station/vendor/markdown-it.min.js"></script>
+  <script defer src="station/vendor/purify.min.js"></script>
+  <script type="module" src="station/editor.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="knowledge.html#/"><img src="station/cat.svg" width="32" alt="">海边知识库</a>
+    <span id="saved" role="status"></span>
+    <button id="theme" aria-label="切换主题">☾</button>
+    <button id="connect">连接 GitHub</button>
+    <button class="primary" id="publish">发布文章 ↗</button>
+  </header>
+  <div id="workspace">
+    <section class="compose">
+      <div class="metadata">
+        <input id="title" aria-label="文章标题" placeholder="写下文章标题" maxlength="130">
+        <div class="fields">
+          <label>分类<select id="category">
+            <option value="practices">开发实践</option><option value="languages">编程语言</option>
+            <option value="frameworks">框架与工具</option><option value="cs-fundamentals">计算机基础</option><option value="tools">工具与资源</option>
+          </select></label>
+          <label>文件名<input id="slug" placeholder="自动生成，可填 web/my-note" autocomplete="off"></label>
+          <label>标签<input id="tags" placeholder="回车添加，逗号分隔" list="existing"></label>
+          <datalist id="existing"></datalist>
+        </div>
+        <div id="chips"></div>
+      </div>
+      <div class="toolbar">
+        <div id="tools" aria-label="格式工具"></div>
+        <div class="switch"><button data-view="write">编辑</button><button data-view="both">分栏</button><button data-view="read">预览</button><button id="showTips">提示</button></div>
+      </div>
+      <div id="panes">
+        <textarea id="body" spellcheck="false" aria-label="Markdown 正文" placeholder="从这里开始写 Markdown…&#10;&#10;## 第一个小节&#10;&#10;可直接粘贴或拖入图片。"></textarea>
+        <article id="preview" aria-label="实时预览"></article>
+      </div>
+      <div class="bottom">
+        <span id="count"></span><span id="uploads"></span>
+        <button id="download">导出 .md</button><button id="reset">新建</button>
+      </div>
+    </section>
+    <section id="tips">
+      <div class="tips-title"><strong>写作提示</strong><button id="hideTips" aria-label="关闭写作提示">×</button></div>
+      <p>点击语法，在光标处插入示例。</p>
+      <div id="snippets"></div>
+      <a href="knowledge.html#/practices/writing-standard" target="_blank" rel="noopener">查看完整写作规范 ↗</a>
+    </section>
+  </div>
+  <div id="notice" hidden role="status"></div>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" multiple hidden>
+  <dialog id="auth">
+    <form id="login">
+      <h2>连接 GitHub</h2>
+      <p>发布到 <b>sttez/sttez.github.io</b> 的 master 分支。只有有写入权限的账号可以发布。</p>
+      <p>在 GitHub 创建细粒度令牌，仅选择这个仓库，授予 <b>Contents · Read and write</b>。建议设置较短有效期。</p>
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">前往 GitHub 创建令牌 ↗</a>
+      <input id="token" type="password" aria-label="GitHub 细粒度令牌" autocomplete="off" placeholder="github_pat_…" required>
+      <p>令牌只在当前页面内存中使用。连接后，粘贴的图片将自动传到 GitHub；请勿上传私密内容。点击发布后，正文和引用的图片会一起公开提交。</p>
+      <div id="authStatus" role="status"></div>
+      <div class="actions"><button type="button" id="cancel">取消</button><button class="primary" id="authorize">连接</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

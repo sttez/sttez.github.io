@@ -16,7 +16,7 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.site = self.root / "_site"
-        for path in ["index.html", "knowledge.html", ".nojekyll", "station/app.js", "assets/a.jpg"]:
+        for path in ["index.html", "knowledge.html", "editor.html", ".nojekyll", "station/app.js", "assets/a.jpg"]:
             self.write(path, "public")
 
     def write(self, path, content):
@@ -39,7 +39,7 @@ class BuildTests(unittest.TestCase):
         self.write("languages/note.md", "---\ndraft: true\n---\n![draft](absent.png)")
         self.assertEqual(self.records(), [])
         output = {f.relative_to(self.site).as_posix() for f in self.site.rglob("*") if f.is_file()}
-        self.assertEqual(output, {"index.html", "knowledge.html", ".nojekyll", "station/app.js",
+        self.assertEqual(output, {"index.html", "knowledge.html", "editor.html", ".nojekyll", "station/app.js",
                                   "assets/a.jpg", "data/articles.json"})
 
     def test_cache_versions_follow_changes(self):
@@ -70,6 +70,18 @@ class BuildTests(unittest.TestCase):
         third = output()
         for before, after in zip(second, third):
             self.assertNotEqual(before, after)
+
+    def test_editor_assets_and_cache(self):
+        self.write("knowledge.html", '<a href="editor.html">Write</a>')
+        self.write("editor.html", '<script src="station/vendor/preview.min.js"></script>')
+        self.write("station/vendor/preview.min.js", "first")
+        self.records()
+        before = (self.site / "knowledge.html").read_text()
+        self.assertIn("editor.html?v=", before)
+        self.assertIn("preview.min.js?v=", (self.site / "editor.html").read_text())
+        self.write("station/vendor/preview.min.js", "second")
+        self.records()
+        self.assertNotEqual(before, (self.site / "knowledge.html").read_text())
 
     def test_optional_metadata_and_rendering(self):
         body = "# My **first** note\n\n初次写作 Python\n\n| A |\n| - |\n| B |\n\n~~~py\nprint(1)\n~~~\n"

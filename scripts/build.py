@@ -24,7 +24,7 @@ CATEGORIES = {
     "practices": "开发实践",
     "tools": "工具与资源",
 }
-PAGES = ("index.html", "knowledge.html", ".nojekyll")
+PAGES = ("index.html", "knowledge.html", "editor.html", ".nojekyll")
 STATIC = ("station", "assets")
 IMAGES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".svg", ".bmp", ".ico"}
 MD = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
@@ -209,9 +209,11 @@ def version_assets(site):
     def asset(match):
         return f'{match[1]}"{match[2]}?v={version(match[2])}"'
 
-    for page in ("knowledge.html", "index.html"):
+    for page in ("editor.html", "knowledge.html", "index.html"):
         html = (site / page).read_text(encoding="utf-8")
-        html = re.sub(r'(href=|src=)"(station/[\w.-]+\.(?:css|js))"', asset, html)
+        html = re.sub(r'(href=|src=)"(station/(?:vendor/)?[\w.-]+\.(?:css|js))"', asset, html)
+        if page == "knowledge.html":
+            html = html.replace('href="editor.html"', f'href="editor.html?v={version("editor.html")}"')
         if page == "index.html":
             html = html.replace("knowledge.html#", f"knowledge.html?v={version('knowledge.html')}#")
         (site / page).write_text(html, encoding="utf-8", newline="\n")

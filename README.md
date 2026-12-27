@@ -9,6 +9,15 @@
   <a href="https://sttez.github.io/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/海边小站-STTEZ-394885.svg" alt="海边小站 · STTEZ"></a>
 </p>
 
+## 在线写作
+
+打开[在线编辑器](https://sttez.github.io/editor.html)，填写标题、分类和标签，正文直接写 Markdown。手机上可以在知识库侧栏找到「写文章」。文件名可留空自动生成，也可以填写 `web/css-cache` 这样的子路径。同名文件会停止发布，当前编辑器只用于新增笔记。
+
+- **预览和草稿**　无需登录即可使用。浏览器本地保留一份草稿和配图。导出只下载 Markdown 文件。点击右侧写作提示可以插入示例。
+- **连接 GitHub**　在官方设置中创建短期细粒度令牌，仅授权 `sttez/sttez.github.io` 的 Contents 读写权限。只在自己的正式站点输入令牌。令牌仅用于当前页面的 GitHub API 请求，刷新后需重新连接。不要在正文或截图中包含令牌。
+- **添加配图**　支持粘贴、拖放和文件选择。单张上限 8 MB。连接后会自动向 GitHub 上传图片对象，即使之后删除草稿也不能撤回上传，请勿使用私密图片。尚未连接时图片保留在本地。
+- **发布**　点击「发布文章」，将文章和仍引用的图片一次提交到 master。提交成功后可从提示进入 Actions 查看部署。发布前请检查图片和链接，构建失败不会撤销已经公开的提交。
+
 ## 写一篇笔记
 
 [打开知识库](https://sttez.github.io/knowledge.html#/) · [写作规范与模板](practices/writing-standard.md) · [阅读示例](https://sttez.github.io/knowledge.html#/practices/writing-guide) · [查看示例源码](practices/writing-guide.md)
