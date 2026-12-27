@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>海边知识库 · STTEZ</title>
+  <meta name="description" content="STTEZ 的技术笔记">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="station/cat.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <link rel="stylesheet" href="station/notes.css">
+</head>
+<body>
+  <div id="app">正在打开知识库…</div>
+  <script>
+    window.$docsify = {
+      name: 'STTEZ',
+      loadNavbar: true,
+      loadSidebar: true,
+      alias: {'/.*/_sidebar.md': '/_sidebar.md', '/.*/_navbar.md': '/_navbar.md'},
+      subMaxLevel: 2,
+      auto2top: true,
+      search: {
+        paths: 'auto',
+        namespace: 'sttez-notes',
+        placeholder: '搜索笔记',
+        noData: '没有找到相关笔记',
+        depth: 3
+      },
+      plugins: [function(hook, vm) {
+        hook.doneEach(function() {
+          const path = vm.route.path
+          const home = path === '/'
+          document.body.classList.toggle('library', home)
+          const title = document.querySelector('.markdown-section h1')
+          if (!title) return
+          document.title = title.textContent + ' · STTEZ'
+          try {
+            if (!home && !path.endsWith('/')) localStorage.setItem('sttez.lastNote', path)
+            if (home) {
+              const last = localStorage.getItem('sttez.lastNote')
+              const link = [...document.querySelectorAll('.markdown-section ol a')].find(a => a.hash === '#' + last)
+              if (!link) return
+              const resume = link.cloneNode(true)
+              resume.className = 'resume'
+              resume.textContent = '上次读到　' + link.textContent + ' →'
+              title.after(resume)
+            }
+          } catch { /* Storage can be disabled in private browsing. */ }
+        })
+      }]
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-tabs@1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-plugin-panel@1/lib/docsify-plugin-panel.min.js"></script>
+</body>
+</html>

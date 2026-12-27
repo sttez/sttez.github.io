@@ -1,0 +1,57 @@
+:root{--theme-color:#70418a;--ink:#292141;--rule:#e7e1ee}
+body,.sidebar{background:#fffcf8;color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC",sans-serif}
+body .app-nav:not(.no-badge),body .app-nav{position:fixed;top:0;left:0;right:0;margin:0;padding:0 5vw;background:#211b43;z-index:20;color:#fff4df;height:62px}
+body .app-nav ul{display:flex;align-items:center;gap:clamp(10px,3vw,44px);height:100%;padding:0;margin:0}
+body .app-nav ul li{white-space:nowrap;margin:0;font-size:15px}
+body .app-nav ul li:first-child{margin-right:auto;font-weight:bold}
+.app-nav li:first-child a:before{content:"";display:inline-block;vertical-align:middle;margin-right:10px;width:32px;height:30px;background:url(cat.svg) center/contain no-repeat}
+.app-nav a:hover,.app-nav a.active{color:#ffd099;border:0}
+.sidebar{top:62px;padding:24px 20px 60px;background:#f5f2f7;border-color:var(--rule)}
+.sidebar .app-name{display:none}
+.sidebar .search{padding:18px 0;border-color:var(--rule)}
+.sidebar .search input{border-radius:8px;border:1px solid #ded7e6!important;padding:12px!important}
+.sidebar-nav li a{padding:6px 14px;border-radius:6px;font-size:15px}
+.sidebar-nav li.active>a{background:#eae1f3;border:none!important}
+.sidebar-toggle{background:transparent}
+.content{padding-top:62px}
+.markdown-section{max-width:900px;padding:40px 5% 100px;overflow-wrap:anywhere}
+.markdown-section h1,.markdown-section h2,.markdown-section h3,.markdown-section strong{color:var(--ink)}
+.markdown-section h1{font-size:clamp(25px,3vw,34px);line-height:1.45}
+.markdown-section h2{font-size:21px;margin:32px 0 12px}
+.markdown-section blockquote{background:#f4eff8;padding:10px 18px;color:#534465}
+.markdown-section pre{background:#f4f1f5;border-radius:10px}
+.markdown-section table{overflow:auto}
+.markdown-section a:not(.anchor){text-underline-offset:4px}
+.markdown-section .resume{display:block;font-size:14px;margin:18px 0}
+.library h1{background:linear-gradient(90deg,#1d154bbb,transparent 78%),url(sunset.png) 70% 64%/cover;border-radius:14px;padding:36px;color:#fff4df;min-height:172px;display:flex;align-items:center}
+.library h1 .anchor,.library h1 .anchor span{color:#fff5dc}
+.library h1 a:before{content:"STTEZ   /   FIELD NOTES";display:block;margin:0 0 8px;font:600 13px Consolas,monospace;letter-spacing:2px;color:#ffce91}
+.library ol{list-style:none;padding:0;counter-reset:note;border-top:1px solid var(--rule)}
+.library ol li{counter-increment:note;position:relative;display:flex;gap:18px;align-items:center;padding:15px 0;border-bottom:1px solid var(--rule)}
+.library ol li:before{content:counter(note,decimal-leading-zero);font:15px Consolas,monospace;color:#94739f}
+.library ol li a{color:var(--ink);text-decoration:none;font-weight:500}
+.library ol li a:after{content:"";position:absolute;inset:0}
+.library ol li:hover a{color:var(--theme-color);text-decoration:underline}
+.library ol li strong{margin-left:auto;white-space:nowrap;color:#786b81;font-size:13px;font-weight:400}
+@media(max-width:768px){
+ body .app-nav:not(.no-badge),body .app-nav{height:54px;padding:0 3vw}
+ .app-nav li:first-child a:before{width:23px;margin-right:5px}
+ body .app-nav ul li{white-space:nowrap;font-size:13px}
+ .sidebar{top:54px}
+ .content{padding-top:54px}
+ .markdown-section{width:100%;padding:24px 5% 80px}
+ .library h1{min-height:144px;padding:22px}
+ .library ol li{gap:10px;font-size:15px}
+ .library ol li strong{display:none}
+ .sidebar-toggle{background:#f5f2f7}
+}
+
+body .app-nav ul li a{font-size:inherit;margin:0}
+.markdown-section :is(h1,h2,h3){scroll-margin-top:78px}
+@media(max-width:370px){.app-nav li:first-child a:before{display:none}}
+body .app-nav{width:100%;box-sizing:border-box;margin-right:0!important}
+
+.markdown-section .project-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.project-badges a{display:inline-flex;padding:3px 0}
+.project-badges img{height:20px}
+.project-badges a:hover{transform:translateY(-1px)}

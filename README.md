@@ -1,16 +1,14 @@
-# Knowledge Base
+# 海边知识库
 
-> 个人技术知识库，记录学习与成长。
-
-<p align="center">
-  <a href="https://github.com/sttez" target="_blank"><img src="https://img.shields.io/badge/Github-sttez-red.svg"></a>
-  <a href="https://sttez.github.io" target="_blank"><img src="https://img.shields.io/badge/知识库-Knowledge-blue.svg"></a>
+<p align="center" class="project-badges">
+  <a href="https://github.com/sttez" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/GitHub-sttez-red.svg" alt="GitHub · sttez"></a>
+  <a href="https://sttez.github.io/knowledge.html#/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/知识库-Knowledge-blue.svg" alt="知识库 · Knowledge"></a>
+  <a href="https://mindhub.vercel.app/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/工作台-MindHub-7653BD.svg" alt="工作台 · MindHub"></a>
+  <a href="https://footprintmatrix.xyz/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/印记-Yinji-008475.svg" alt="印记 · Yinji"></a>
+  <a href="https://sttez-blog.vercel.app/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/博客-Blog-C15827.svg" alt="博客 · Blog"></a>
+  <a href="https://sttez.github.io/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/海边小站-STTEZ-394885.svg" alt="海边小站 · STTEZ"></a>
 </p>
 
-## 分类
+## 技术笔记
 
-- [编程语言](languages/) — 各语言核心知识与踩坑经验
-- [框架与工具](frameworks/) — 常用框架的使用笔记与最佳实践
-- [计算机基础](cs-fundamentals/) — 操作系统、网络、数据结构与算法
-- [开发实践](practices/) — 项目实战、架构设计、DevOps
-- [工具与资源](tools/) — 开发工具与效率资源汇总
+暂无笔记。
