@@ -1,5 +1,6 @@
 """Build the GitHub Pages site from the five Markdown collections."""
 
+import hashlib
 import json
 import math
 import posixpath
@@ -192,6 +193,30 @@ def rewrite_links(record, soup, anchors, files, root):
     record["html"] = str(soup)
 
 
+def version_assets(site):
+    """Give changed assets new cache keys, including nested module imports."""
+    def version(path):
+        return hashlib.sha256((site / path).read_bytes()).hexdigest()[:16]
+
+    library = site / "station/library.js"
+    if library.exists():
+        script = library.read_text(encoding="utf-8")
+        for ref in ("./graph.js", "data/articles.json"):
+            path = "station/graph.js" if ref == "./graph.js" else ref
+            script = script.replace(f"'{ref}'", f"'{ref}?v={version(path)}'")
+        library.write_text(script, encoding="utf-8", newline="\n")
+
+    def asset(match):
+        return f'{match[1]}"{match[2]}?v={version(match[2])}"'
+
+    for page in ("knowledge.html", "index.html"):
+        html = (site / page).read_text(encoding="utf-8")
+        html = re.sub(r'(href=|src=)"(station/[\w.-]+\.(?:css|js))"', asset, html)
+        if page == "index.html":
+            html = html.replace("knowledge.html#", f"knowledge.html?v={version('knowledge.html')}#")
+        (site / page).write_text(html, encoding="utf-8", newline="\n")
+
+
 def build(root=ROOT):
     root = root.resolve()
     files = set(PAGES)
@@ -242,6 +267,7 @@ def build(root=ROOT):
     records = [record for _, _, record, _ in articles]
     records.sort(key=lambda item: item["date"], reverse=True)
     (site / "data/articles.json").write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+    version_assets(site)
     return len(records)
 
 

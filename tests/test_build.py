@@ -42,6 +42,35 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(output, {"index.html", "knowledge.html", ".nojekyll", "station/app.js",
                                   "assets/a.jpg", "data/articles.json"})
 
+    def test_cache_versions_follow_changes(self):
+        self.write("index.html", '<a href="knowledge.html#/">Notes</a>')
+        self.write("knowledge.html", '<link href="station/notes.css"><script src="station/library.js"></script>')
+        self.write("station/notes.css", "body{color:red}")
+        self.write("station/library.js", "import './graph.js'; fetch('data/articles.json')")
+        self.write("station/graph.js", "export {}")
+
+        def output():
+            self.records()
+            return tuple((self.site / name).read_text(encoding="utf-8")
+                         for name in ["index.html", "knowledge.html", "station/library.js"])
+
+        first = output()
+        self.assertIn("knowledge.html?v=", first[0])
+        self.assertIn("station/notes.css?v=", first[1])
+        self.assertIn("station/library.js?v=", first[1])
+        self.assertIn("graph.js?v=", first[2])
+        self.assertIn("articles.json?v=", first[2])
+        self.assertEqual(first, output())
+        self.write("station/notes.css", "body{color:blue}")
+        second = output()
+        self.assertNotEqual(first[0], second[0])
+        self.assertNotEqual(first[1], second[1])
+        self.assertEqual(first[2], second[2])
+        self.write("tools/new.md", "# New")
+        third = output()
+        for before, after in zip(second, third):
+            self.assertNotEqual(before, after)
+
     def test_optional_metadata_and_rendering(self):
         body = "# My **first** note\n\n初次写作 Python\n\n| A |\n| - |\n| B |\n\n~~~py\nprint(1)\n~~~\n"
         self.write("languages/编程/Python/例子.md", body)
