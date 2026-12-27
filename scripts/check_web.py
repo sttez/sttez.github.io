@@ -22,7 +22,8 @@ def check(url):
 
 if __name__ == '__main__':
     links = set()
-    for item in json.loads(Path('_site/data/articles.json').read_text(encoding='utf-8')):
+    for file in Path('_site/data/notes').glob('*.json'):
+        item = json.loads(file.read_text(encoding='utf-8'))
         for tag in BeautifulSoup(item['html'], 'html.parser').select('a[href], img[src], video[src], source[src], audio[src]'):
             url = tag.get('href') or tag.get('src')
             if url and urlsplit(url).scheme in ('https', 'http'):

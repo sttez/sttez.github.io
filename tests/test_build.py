@@ -28,6 +28,14 @@ class BuildTests(unittest.TestCase):
         count = build(self.root)
         records = json.loads((self.site / "data/articles.json").read_text(encoding="utf-8"))
         self.assertEqual(count, len(records))
+        search = json.loads((self.site / "data/search.json").read_text(encoding="utf-8"))
+        graph = json.loads((self.site / "data/graph.json").read_text(encoding="utf-8"))
+        for note in records:
+            self.assertTrue({"html", "text", "links"}.isdisjoint(note))
+            file = self.site / note["bodyUrl"].split("?")[0]
+            note.update(json.loads(file.read_text(encoding="utf-8")))
+            note["text"] = search[note["path"]]
+            note["links"] = graph[note["path"]]
         return records
 
     def test_publish_only_public_files_and_remove_stale_output(self):
@@ -40,7 +48,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(self.records(), [])
         output = {f.relative_to(self.site).as_posix() for f in self.site.rglob("*") if f.is_file()}
         self.assertEqual(output, {"index.html", "knowledge.html", "editor.html", ".nojekyll", "station/app.js",
-                                  "assets/a.jpg", "data/articles.json"})
+                                  "assets/a.jpg", "data/articles.json", "data/search.json", "data/graph.json"})
 
     def test_cache_versions_follow_changes(self):
         self.write("index.html", '<a href="knowledge.html#/">Notes</a>')
@@ -122,7 +130,7 @@ cover: /assets/a.jpg
         self.assertIn('src="assets/sample.mp4"', note["html"])
         self.assertIn(quote("tools/图.png"), note["html"])
         self.assertTrue((self.site / "tools/图.png").exists())
-        self.assertEqual((self.site / "tools/demo.md").read_text(encoding="utf-8"), body)
+        self.assertFalse((self.site / "tools/demo.md").exists())
 
     def test_links_and_anchors(self):
         self.write("tools/目录/工具.md", "## 启动 测试\n\n## 启动 测试\n\n[自引用](#启动-测试)")

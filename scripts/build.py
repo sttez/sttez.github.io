@@ -193,6 +193,28 @@ def rewrite_links(record, soup, anchors, files, root):
     record["html"] = str(soup)
 
 
+def write_data(site, records):
+    """Keep the first request small. Only the reader needs rendered article bodies."""
+    def dump(path, value):
+        data = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        (site / path).write_bytes(data)
+        return hashlib.sha256(data).hexdigest()[:16]
+
+    (site / "data/notes").mkdir()
+    search, graph = {}, {}
+    for note in records:
+        path = note["path"]
+        search[path] = note.pop("text")
+        graph[path] = note.pop("links")
+        key = hashlib.sha256(path.encode("utf-8")).hexdigest()[:24]
+        target = f"data/notes/{key}.json"
+        revision = dump(target, {"html": note.pop("html")})
+        note["bodyUrl"] = f"{target}?v={revision}"
+    dump("data/articles.json", records)
+    dump("data/search.json", search)
+    dump("data/graph.json", graph)
+
+
 def version_assets(site):
     """Give changed assets new cache keys, including nested module imports."""
     def version(path):
@@ -201,7 +223,7 @@ def version_assets(site):
     library = site / "station/library.js"
     if library.exists():
         script = library.read_text(encoding="utf-8")
-        for ref in ("./graph.js", "data/articles.json"):
+        for ref in ("./graph.js", "data/articles.json", "data/search.json", "data/graph.json"):
             path = "station/graph.js" if ref == "./graph.js" else ref
             script = script.replace(f"'{ref}'", f"'{ref}?v={version(path)}'")
         library.write_text(script, encoding="utf-8", newline="\n")
@@ -245,12 +267,12 @@ def build(root=ROOT):
                     continue
                 record, soup, ids = article(root, file, meta, body)
                 anchors[record["path"]] = ids
-                articles.append((relative, body, record, soup))
+                articles.append((relative, record, soup))
             except (ValueError, yaml.YAMLError) as error:
                 raise ValueError(f"{relative.as_posix()} — {error}") from error
 
     # Validate all forward references before replacing the previous build.
-    for relative, _, record, soup in articles:
+    for relative, record, soup in articles:
         try:
             rewrite_links(record, soup, anchors, files, root)
         except ValueError as error:
@@ -263,12 +285,9 @@ def build(root=ROOT):
     for path in files:
         (site / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / path, site / path)
-    for relative, body, _, _ in articles:
-        (site / relative).parent.mkdir(parents=True, exist_ok=True)
-        (site / relative).write_text(body, encoding="utf-8", newline="\n")
-    records = [record for _, _, record, _ in articles]
+    records = [record for _, record, _ in articles]
     records.sort(key=lambda item: item["date"], reverse=True)
-    (site / "data/articles.json").write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+    write_data(site, records)
     version_assets(site)
     return len(records)
 

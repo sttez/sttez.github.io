@@ -1,5 +1,0 @@
-- [海边小站](/ ':ignore :target=_self')
-- [知识库](/)
-- [MindHub](https://mindhub.vercel.app/ ':target=_blank')
-- [印记](https://footprintmatrix.xyz/ ':target=_blank')
-- [博客](https://sttez-blog.vercel.app/ ':target=_blank')

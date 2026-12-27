@@ -1,4 +1,24 @@
-import { renderGraph } from './graph.js'
+// Defer large payloads until their view opens. Failed requests can be retried.
+const requests = new Map()
+function loadData(path) {
+  if (!requests.has(path)) {
+    const request = fetch(path, {cache:'no-cache'}).then(response => {
+      if (!response.ok) throw Error('无法加载 '+path)
+      return response.json()
+    }).catch(error => {
+      requests.delete(path)
+      throw error
+    })
+    requests.set(path,request)
+  }
+  return requests.get(path)
+}
+let navigation = 0
+function loadError(error) {
+  console.error(error)
+  main.innerHTML = '<p>加载失败，请检查网络。</p><button id="retry">重试</button>'
+  $('#retry').onclick = render
+}
 
 const $ = selector => document.querySelector(selector)
 const main = $('#main')
@@ -115,7 +135,19 @@ function timeline() {
     return title + `<a class="moment" href="${url(n.path)}"><time>${n.date.slice(5)}</time>${esc(n.title)}</a>`
   }).join('')
 }
-function search() {
+async function search() {
+  const page = navigation
+  try {
+    if (notes.some(note=>note.text===undefined)) {
+      main.innerHTML='<h1>全文搜索</h1><p>正在加载全文索引…</p>'
+      const index = await loadData('data/search.json')
+      if (page !== navigation) return
+      for (const note of notes) note.text = index[note.path] || ''
+    }
+  } catch (error) {
+    if (page === navigation) loadError(error)
+    return
+  }
   const term = query.value.trim().toLowerCase()
   const matches = notes.filter(n => [n.title,n.text,n.description,n.category,...n.tags].some(s=>s.toLowerCase().includes(term)))
   main.innerHTML = `<h1>全文搜索</h1><p>“${esc(query.value)}” 找到 ${matches.length} 篇笔记</p>` + list(matches,term)
@@ -208,7 +240,8 @@ main.onclick = e => {
   if (activePath === '/favorites') render()
   else button.outerHTML = favoriteButton(notes.find(n=>n.path===path))
 }
-function render() {
+async function render() {
+  const page = ++navigation
   const [raw, params] = location.hash.slice(1).split('?')
   try { activePath = decodeURIComponent(raw || '/') } catch { activePath = '/' }
   const id = new URLSearchParams(params).get('id')
@@ -223,6 +256,17 @@ function render() {
   sidebar()
   const n = notes.find(note=>note.path===activePath)
   if (n) {
+    if (n.html === undefined) {
+      main.textContent='正在打开文章…'
+      try {
+        const data = await loadData(n.bodyUrl)
+        if (page !== navigation) return
+        n.html = data.html
+      } catch (error) {
+        if (page === navigation) loadError(error)
+        return
+      }
+    }
     progress.hidden = false
     article(n,id)
   } else if (activePath === '/') home()
@@ -232,7 +276,14 @@ function render() {
     main.innerHTML = '<h1>我的收藏</h1><p>收藏保存在当前浏览器里。</p>'+list(notes.filter(n=>favorites.has(n.path)))
   } else if (activePath === '/graph') {
     main.innerHTML = '<h1>知识图谱</h1><p>选择标签查看相关笔记，点击笔记开始阅读。</p><div id="graph"></div>'
-    renderGraph($('#graph'),notes)
+    try {
+      const [{renderGraph}, links] = await Promise.all([import('./graph.js'),loadData('data/graph.json')])
+      if (page !== navigation) return
+      renderGraph($('#graph'),notes.map(n=>({...n,links:links[n.path] || []})))
+    } catch (error) {
+      if (page === navigation) loadError(error)
+      return
+    }
   } else if (activePath.startsWith('/tag/')) {
     const label = activePath.slice(5)
     main.innerHTML = '<h1># '+esc(label)+'</h1>'+list(notes.filter(n=>n.tags.includes(label)))

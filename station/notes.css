@@ -45,6 +45,9 @@ h1,h2,h3,h4{line-height:1.5;scroll-margin-top:86px;text-wrap:pretty}
 h1{font-size:clamp(25px,2.5vw,35px);margin:0 0 14px}
 h2{font-size:22px;margin:32px 0 12px}
 .hero{background:linear-gradient(90deg,#1d154bcc,transparent 75%),url(sunset.png) 70% 64%/cover;border-radius:16px;padding:clamp(22px,3vw,42px);color:#fff5df;min-height:182px;display:flex;flex-direction:column;justify-content:center}
+@supports (background-image:image-set(url("sunset.webp") type("image/webp"))){
+ .hero{background-image:linear-gradient(90deg,#1d154bcc,transparent 75%),image-set(url("sunset.webp") type("image/webp"),url("sunset.png") type("image/png"))}
+}
 .hero small{font:600 13px Consolas,monospace;letter-spacing:2px;color:#ffce91}
 .hero h1{margin:9px 0 0}
 .badges{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:22px auto}
