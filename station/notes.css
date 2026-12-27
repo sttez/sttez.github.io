@@ -130,6 +130,6 @@ article hr,.neighbors{border:0;border-top:1px solid var(--line);margin-top:30px}
 .entry .cover{display:block;width:100%;max-height:210px;object-fit:cover;border-radius:12px;margin-bottom:16px}
 .meta{word-break:keep-all}
 @media(max-width:450px){.meta{font-size:12px}}
-header .write-note{color:#291939;background:#ffcb97;font-size:14px;padding:3px 12px;border-radius:7px;white-space:nowrap}
-#views .mobile-write{display:none}
-@media(max-width:670px){header .write-note{display:none}#views .mobile-write{display:flex}}
+.library-footer{border-top:1px solid var(--line);padding-top:12px;text-align:right}
+.write-note{display:inline-block;color:var(--muted);font-size:14px;padding:9px 4px}
+.write-note:hover{color:var(--accent)}

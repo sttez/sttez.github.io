@@ -103,7 +103,8 @@ function home() {
     <div class="stats">${stats.map(([count,unit])=>`<div><b>${count.toLocaleString()}</b> ${unit}</div>`).join('')}</div>
     ${last ? `<a class="resume" href="${url(last.path)}">继续阅读 · ${esc(last.title)}　${Math.round((positions[last.path]||0)*100)}% →</a>` : ''}
     <div class="section-title"><h2>最近更新</h2><a href="#/timeline">时间线 →</a></div>
-    ${list(notes)}`
+    ${list(notes)}
+    ${$('#writer').innerHTML}`
 }
 function timeline() {
   let month = ''

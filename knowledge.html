@@ -20,7 +20,6 @@
       <a href="https://footprintmatrix.xyz/" target="_blank" rel="noopener">印记</a>
       <a href="https://sttez-blog.vercel.app/" target="_blank" rel="noopener">博客</a>
     </nav>
-    <a class="write-note" href="editor.html">✎ 写文章</a>
     <button id="theme" aria-label="切换主题"></button>
     <progress max="1" value="0" aria-label="阅读进度"></progress>
   </header>
@@ -32,7 +31,6 @@
         <kbd>/</kbd>
       </label>
       <nav id="views" aria-label="知识库视图">
-        <a href="editor.html" class="mobile-write"><span>✎</span>写文章</a>
         <a href="#/"><span>▤</span>全部笔记</a>
         <a href="#/timeline"><span>◷</span>时间线</a>
         <a href="#/graph"><span>⌘</span>知识图谱</a>
@@ -46,6 +44,9 @@
     <button id="shade" aria-label="关闭目录"></button>
     <main id="main" tabindex="-1">正在打开知识库…</main>
   </div>
+  <template id="writer">
+    <footer class="library-footer"><a class="write-note" href="editor.html">✎ 写文章</a></footer>
+  </template>
   <template id="badges">
     <nav class="badges" aria-label="项目链接">
       <a href="https://github.com/sttez"><span>GitHub</span>sttez</a>

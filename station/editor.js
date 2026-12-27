@@ -85,9 +85,28 @@ async function persist() {
       values:fields.map(id=>get(id).value), tags:[...tags],autoName,
       files:[...media].filter(([path])=>body.value.includes(path)).map(([path,item])=>[path,item.file])
     },'current')
-    tx.oncomplete = () => { if (!published) get('saved').textContent='草稿已存本机' }
-    tx.onabort = () => message('本地草稿未保存，请检查浏览器存储空间。')
-  } catch { get('saved').textContent='未保存'; message('本地存储不可用，请及时导出文章。') }
+    await new Promise((resolve,reject)=>{
+      tx.oncomplete = resolve
+      tx.onabort = () => reject(tx.error)
+    })
+    if (!published) get('saved').textContent='草稿已存本机'
+    return true
+  } catch {
+    get('saved').textContent='未保存'
+    message('本地存储不可用，请及时导出文章。')
+    return false
+  }
+}
+get('back').onclick = async event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  if (publishing) return message('正在发布，请在提交完成后返回。')
+  if (!published && (tags.size || fields.some(id=>id!=='category' && get(id).value))) {
+    if (!await persist() && !confirm('草稿保存失败，仍要离开编辑器吗？')) return
+  }
+  const fromSite = document.referrer && new URL(document.referrer).origin === location.origin
+  if (fromSite && history.length > 1) history.back()
+  else location.replace(get('back').href)
 }
 async function restore() {
   try {
@@ -169,7 +188,7 @@ function render() {
   heading.textContent=title || '实时预览'
   const help=document.createElement('p')
   help.className='placeholder'
-  help.textContent='在左侧输入正文，或用写作提示插入示例。'
+  help.textContent='输入正文或点击写作提示，即可在这里查看效果。'
   preview.replaceChildren(heading,content?fragment:help)
   get('count').textContent=(content.match(/[\u3400-\u9fff]|[\w]+/g)||[]).length+' 字'
   showUploads()

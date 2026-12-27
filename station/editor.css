@@ -36,7 +36,9 @@ button.primary:hover{background:#ffb678;color:#2a1e30}
 #preview pre{border-radius:10px;padding-top:18px}
 #preview a{cursor:default}
 .placeholder{color:var(--muted);font-size:14px}
-[data-view="both"]>#preview{border-left:1px solid var(--line)}
+[data-view="both"]>#preview{order:-1;border-right:1px solid var(--line)}
+#back{white-space:nowrap;font-size:15px;padding:7px 0}
+@media(max-width:560px){header .brand{display:none}#back{margin-right:auto;font-size:14px}}
 [data-view="write"]>#preview,[data-view="read"]>#body{display:none}
 .bottom{justify-content:start;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .bottom button{font-size:13px}
