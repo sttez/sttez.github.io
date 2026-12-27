@@ -211,7 +211,7 @@ function render() {
   const [raw, params] = location.hash.slice(1).split('?')
   try { activePath = decodeURIComponent(raw || '/') } catch { activePath = '/' }
   const id = new URLSearchParams(params).get('id')
-  if (activePath !== '/search') { query.value = ''; menu(false) }
+  if (activePath !== '/search') query.value = ''
   if (current?.path === activePath && id && document.getElementById(id)) {
     document.getElementById(id).scrollIntoView()
     return
@@ -250,7 +250,10 @@ async function start() {
   notes = await response.json()
   notes.sort((a,b)=>b.updated.localeCompare(a.updated))
   notes.forEach(n=>n.tags.forEach(t=>labels.set(t,1+(labels.get(t)||0))))
-  window.addEventListener('hashchange',render)
+  window.addEventListener('hashchange', () => {
+    if (location.hash !== '#/search') menu(false)
+    render()
+  })
   render()
 }
 start().catch(error=>{
