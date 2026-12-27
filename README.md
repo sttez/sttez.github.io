@@ -11,7 +11,7 @@
 
 ## 写一篇笔记
 
-[打开知识库](https://sttez.github.io/knowledge.html#/) · [阅读示例](https://sttez.github.io/knowledge.html#/practices/writing-guide) · [查看示例源码](practices/writing-guide.md)
+[打开知识库](https://sttez.github.io/knowledge.html#/) · [写作规范与模板](practices/writing-standard.md) · [阅读示例](https://sttez.github.io/knowledge.html#/practices/writing-guide) · [查看示例源码](practices/writing-guide.md)
 
 将 UTF-8 编码的 `.md` 文件放到下列任一目录，可以继续嵌套子目录。推送到 `master` 后，GitHub Actions 会检查文章、生成索引并发布到 GitHub Pages。首页、分类、标签、图谱、全文搜索和阅读统计都从索引生成，无需维护侧边栏。
 
